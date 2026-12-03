@@ -1,0 +1,18 @@
+# Local build tools and original all-weights download
+/.font-build-deps/
+/.font-build-work/
+/*.zip
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+Thumbs.db
+.DS_Store
+/font-family/source/*.zip
+/font-family/source/upstream/mplus-TESTFLIGHT-059/
+
+# Machine-specific verification reports
+/font-family/verification/installation-report.json
+/font-family/verification/installed-windows-gdi-report.json
