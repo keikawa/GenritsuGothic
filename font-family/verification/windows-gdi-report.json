@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "font_version": "1.300",
+  "font_version": "1.400",
   "test": "Windows GDI actual selected font tables",
   "method": "Installed fonts only; no AddFontResource call; family + 400 -> 700 -> 400",
   "powerpoint_ui_test": "Not performed by this script",
@@ -24,7 +24,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -68,7 +68,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -90,7 +90,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -134,7 +134,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -156,7 +156,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -200,7 +200,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -222,7 +222,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -266,7 +266,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "7a75793e111c356f1cff0acb02e070ef67f0bdec547ff694af69a7a283bc1dd1",
+      "source_glyf_sha256": "13ca05ab84ec25ecfd292b57bb537d4a7966f4c95b0d269db029309258ec86a8",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -288,7 +288,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -332,7 +332,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -354,7 +354,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -398,7 +398,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -420,7 +420,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -464,7 +464,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -486,7 +486,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -530,7 +530,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "a0f41dcbedf0e081a6a9935962a05373e8e37be8500d3d62f46bdb5601e20ed6",
+      "source_glyf_sha256": "c53eecd3afc1faba68e59694e1628b6ded978359fee23a94723fad79d8c7cd6c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -552,7 +552,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -596,7 +596,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -618,7 +618,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -662,7 +662,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -684,7 +684,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -728,7 +728,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -750,7 +750,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     },
@@ -794,7 +794,7 @@
         "OS/2",
         "name"
       ],
-      "source_glyf_sha256": "48e8033fbce856a655e6620fd6fcdc50c73521550979b4b20c16ec2499ca7101",
+      "source_glyf_sha256": "33eac67c0910acc75c312571fc4b23eab18edfbaedce4e6b80b3c62af0540d0c",
       "all_japanese_sample_glyphs_present": true,
       "status": "PASS"
     }

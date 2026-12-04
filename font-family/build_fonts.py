@@ -19,7 +19,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.sfnt import SFNTWriter, calcChecksum
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.300"
+VERSION = "1.400"
 VARIANTS = {
     "standard": {"source_prefix": "GenShinGothic", "family": "Genritsu Gothic",
                  "family_ja": "源律ゴシック", "ps_prefix": "GenritsuGothic"},
@@ -51,11 +51,12 @@ def validate_source(font: TTFont, style: str, source_prefix: str) -> None:
             "Expected a TrueType outline font, not CFF/WOFF/a collection.")
     require(not ({"fvar", "STAT", "DSIG"} & set(font.keys())),
             "Variable, STAT, or signed fonts need separate handling.")
-    require(font["name"].getDebugName(6) == f"{source_prefix}-{style}",
-            f"Expected {source_prefix}-{style}.ttf for this variant.")
+    source_style = "Medium" if style == "Regular" else "Bold"
+    require(font["name"].getDebugName(6) == f"{source_prefix}-{source_style}",
+            f"Expected {source_prefix}-{source_style}.ttf for this variant.")
     require("SIL Open Font License" in (font["name"].getDebugName(13) or ""),
             "This script expects the OFL edition of Gen Shin Gothic.")
-    require(font["OS/2"].usWeightClass == (400 if style == "Regular" else 700),
+    require(font["OS/2"].usWeightClass == (500 if style == "Regular" else 700),
             "Unexpected input weight class.")
     require(font["OS/2"].fsSelection & ((1 << 0) | (1 << 9)) == 0,
             "An upright input font is required.")
@@ -66,8 +67,7 @@ def build_one(source: Path, output: Path, style: str, family: str,
     source_bytes = source.read_bytes()
     font = TTFont(io.BytesIO(source_bytes), lazy=True,
                   recalcBBoxes=False, recalcTimestamp=False)
-    source_style = style
-    validate_source(font, source_style, source_prefix)
+    validate_source(font, style, source_prefix)
     tables = raw_tables(font)
     source_hash = sha(source_bytes)
     ps_name = f"{ps_prefix}-{style}"
@@ -182,7 +182,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=["all", *VARIANTS], default="all")
     parser.add_argument("--source-dir", type=Path, default=ROOT / "source/upstream")
-    parser.add_argument("--regular", type=Path)
+    parser.add_argument("--regular", type=Path, help="Source Medium TTF for the output Regular face")
     parser.add_argument("--bold", type=Path)
     parser.add_argument("--out-dir", type=Path, default=ROOT / "fonts")
     parser.add_argument("--family")
@@ -205,7 +205,7 @@ def main() -> None:
                     "Family names must have 1-31 UTF-16 code units for Windows.")
             require(not any(x in name.lower() for x in ["source", "gen shin", "源真"]),
                     "Use an independent derivative name, without Source/Gen Shin/源真.")
-        sources = [args.regular or args.source_dir / f"{config['source_prefix']}-Regular.ttf",
+        sources = [args.regular or args.source_dir / f"{config['source_prefix']}-Medium.ttf",
                    args.bold or args.source_dir / f"{config['source_prefix']}-Bold.ttf"]
         outputs = [args.out_dir / f"{ps_prefix}-{s}.ttf" for s in ("Regular", "Bold")]
         plans.append((key, config, family, family_ja, ps_prefix, sources, outputs))

@@ -1,12 +1,12 @@
 # 元フォント
 
-同梱するTTFは源真ゴシック **1.002.20150607** の次の3種類です。各種類のRegular/Boldを使用します。
+同梱するTTFは源真ゴシック **1.002.20150607** の次の3種類です。各種類のMedium/Boldを使用します。
 
 | 種類 | ファイル名 |
 | --- | --- |
-| 標準 | `GenShinGothic-Regular.ttf` / `GenShinGothic-Bold.ttf` |
-| P | `GenShinGothic-P-Regular.ttf` / `GenShinGothic-P-Bold.ttf` |
-| 等幅 | `GenShinGothic-Monospace-Regular.ttf` / `GenShinGothic-Monospace-Bold.ttf` |
+| 標準 | `GenShinGothic-Medium.ttf` / `GenShinGothic-Bold.ttf` |
+| P | `GenShinGothic-P-Medium.ttf` / `GenShinGothic-P-Bold.ttf` |
+| 等幅 | `GenShinGothic-Monospace-Medium.ttf` / `GenShinGothic-Monospace-Bold.ttf` |
 
 配布元: http://jikasei.me/font/genshin/
 

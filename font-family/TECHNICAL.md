@@ -12,7 +12,7 @@
 | P | Genritsu Gothic P | GenritsuGothicP- |
 | 等幅 | Genritsu Gothic Monospace | GenritsuGothicMono- |
 
-付属スクリプトは全3種類・6ファイルを現在のユーザーにインストールします。
+付属スクリプトは全3種類・6ファイルを現在のユーザーにインストールします。v1.300から更新するときは、下記のコマンドに -Upgrade を付けてください。既存の文書でも、通常体がMediumの太さで表示されます。
 
 ```powershell
 .\font-family\install_fonts.ps1
@@ -20,7 +20,7 @@
 
 ## 実装
 
-源真ゴシック1.002.20150607の標準・P・Monospaceから、それぞれRegularとBoldを使用します。
+源真ゴシック1.002.20150607の標準・P・Monospaceから、それぞれMediumとBoldを使用します。Mediumは源律ゴシックのRegularとして登録します。
 name ID 1/16を各種類の共通ファミリー名、2/17をRegular/Boldに揃えています。
 3/4/6も新しい識別子・フルネーム・PostScript名に変更します。
 OS/2.usWeightClassは400/700、OS/2.fsSelectionとhead.macStyleは通常体/太字に対応させます。
