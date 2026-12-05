@@ -8,23 +8,23 @@
 
 一方で、源真ゴシックではウェイトごとにフォントファミリーが分かれているため、OfficeでRegularの文字に太字ボタンやCtrl+Bを適用しても、本来のBoldではなく、通常の字形を機械的に太らせた疑似ボールドが表示されます。そのため、源真ゴシック本来のBoldを使うには、フォント一覧からBoldを直接指定する必要があります。
 
-源律ゴシックでは、源真ゴシックのMediumを通常体（Regular）、Boldを太字として一つのファミリーにまとめています。Officeで太字を適用するとBoldに切り替わり、解除するとMediumの字形に戻ります。変更はフォント内部の名前やスタイル情報（name・OS/2・head）に限り、字形・文字幅・行間の値は元の源真ゴシックから引き継いでいます。
+源律ゴシックでは、本文の太さをRegularとMediumから選べます。どちらもOfficeで太字を適用すると源真ゴシックのBoldに切り替わり、解除すると選んだ本文の太さに戻ります。変更はフォント内部の名前やスタイル情報（name・OS/2・head）に限り、字形・文字幅・行間の値は元の源真ゴシックから引き継いでいます。
 
 ## 種類と見本
 
-標準・プロポーショナル・等幅の3種類を用意し、それぞれRegular／Boldの2ウェイトを収録しています。
+フォント一覧で、文字幅と本文の太さを選んでください。
 
-| ファミリー | 文字幅 |
-| --- | --- |
-| 源律ゴシック / Genritsu Gothic | かな・漢字は全角幅、欧文はプロポーショナル幅 |
-| 源律ゴシックP / Genritsu Gothic P | 欧文に加え、かなや一部記号もプロポーショナル幅 |
-| 源律ゴシック等幅 / Genritsu Gothic Monospace | 半角・全角それぞれで幅を統一（半角2文字＝全角1文字） |
+| 通常体がRegular | 通常体がMedium | 文字幅 |
+| --- | --- | --- |
+| 源律ゴシック（Regular） | 源律ゴシック（Medium） | かな・漢字は全角幅、欧文はプロポーショナル幅 |
+| 源律ゴシックP（Regular） | 源律ゴシックP（Medium） | 欧文に加え、かなや一部記号もプロポーショナル幅 |
+| 源律ゴシック等幅（Regular） | 源律ゴシック等幅（Medium） | 半角・全角それぞれで幅を統一（半角2文字＝全角1文字） |
 
-![源律ゴシック3種類のRegularとBold](font-family/verification/specimen.png)
+![源律ゴシックのRegular・Medium・共通のBold](font-family/verification/specimen.png)
 
 ## インストール
 
-[最新リリース](https://github.com/keikawa/GenritsuGothic/releases/latest)から、使いたい種類のRegularとBoldのTTFを両方インストールしてください。3種類は同時に使用でき、元の源真ゴシックとも共存できます。
+[最新リリース](https://github.com/keikawa/GenritsuGothic/releases/latest)から、使いたい種類のRegularとBoldのTTFを両方インストールしてください。6ファミリーは同時に使用でき、元の源真ゴシックとも共存できます。
 
 ## 再生成
 
