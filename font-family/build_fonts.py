@@ -19,27 +19,15 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.sfnt import SFNTWriter, calcChecksum
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.500"
-WIDTHS = {
+VERSION = "1.600"
+VARIANTS = {
     "standard": {"source_prefix": "GenShinGothic", "family": "Genritsu Gothic",
                  "family_ja": "源律ゴシック", "ps_prefix": "GenritsuGothic"},
     "proportional": {"source_prefix": "GenShinGothic-P", "family": "Genritsu Gothic P",
                      "family_ja": "源律ゴシックP", "ps_prefix": "GenritsuGothicP"},
-    "monospace": {"source_prefix": "GenShinGothic-Monospace", "family": "Genritsu Gothic Mono",
+    "monospace": {"source_prefix": "GenShinGothic-Monospace", "family": "Genritsu Gothic Monospace",
                   "family_ja": "源律ゴシック等幅", "ps_prefix": "GenritsuGothicMono"},
 }
-
-# Each family has two Office styles. Its name identifies the source of the upright face.
-def family_config(width: str, normal: str) -> dict:
-    base = WIDTHS[width]
-    return {
-        "source_prefix": base["source_prefix"],
-        "normal": normal,
-        "family": f"{base['family']} ({normal})",
-        "family_ja": f"{base['family_ja']}（{normal}）",
-        "ps_prefix": base["ps_prefix"] + normal,
-    }
-
 
 IDENTITY_IDS = {1, 2, 3, 4, 5, 6, 16, 17, 18, 20, 21, 22, 25}
 CHANGED_TABLES = {"name", "OS/2", "head"}
@@ -58,26 +46,28 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def validate_source(font: TTFont, source_style: str, source_prefix: str) -> None:
+def validate_source(font: TTFont, style: str, source_prefix: str) -> None:
     require(font.sfntVersion == "\x00\x01\x00\x00" and "glyf" in font,
             "Expected a TrueType outline font, not CFF/WOFF/a collection.")
     require(not ({"fvar", "STAT", "DSIG"} & set(font.keys())),
             "Variable, STAT, or signed fonts need separate handling.")
-    require(font["name"].getDebugName(6) == f"{source_prefix}-{source_style}",
-            f"Expected {source_prefix}-{source_style}.ttf for this variant.")
+    require(font["name"].getDebugName(6) == f"{source_prefix}-{style}",
+            f"Expected {source_prefix}-{style}.ttf for this variant.")
     require("SIL Open Font License" in (font["name"].getDebugName(13) or ""),
             "This script expects the OFL edition of Gen Shin Gothic.")
-    require(font["OS/2"].usWeightClass == {"Regular": 400, "Medium": 500, "Bold": 700}[source_style],
+    require(font["OS/2"].usWeightClass == (400 if style == "Regular" else 700),
             "Unexpected input weight class.")
     require(font["OS/2"].fsSelection & ((1 << 0) | (1 << 9)) == 0,
             "An upright input font is required.")
 
 
 def build_one(source: Path, output: Path, style: str, family: str,
-              family_ja: str, ps_prefix: str) -> dict:
+              family_ja: str, ps_prefix: str, source_prefix: str) -> dict:
     source_bytes = source.read_bytes()
     font = TTFont(io.BytesIO(source_bytes), lazy=True,
                   recalcBBoxes=False, recalcTimestamp=False)
+    source_style = style
+    validate_source(font, source_style, source_prefix)
     tables = raw_tables(font)
     source_hash = sha(source_bytes)
     ps_name = f"{ps_prefix}-{style}"
@@ -93,7 +83,7 @@ def build_one(source: Path, output: Path, style: str, family: str,
         values = {
             1: localized, 2: style,
             3: f"{VERSION};Personal;{ps_name};{source_hash[:16]}",
-            4: localized if style == "Regular" else f"{localized} Bold",
+            4: f"{localized} {style}",
             5: f"Version {VERSION}; metadata-only derivative of Gen Shin Gothic 1.002",
             6: ps_name, 16: localized, 17: style,
         }
@@ -190,11 +180,9 @@ def verify_one(source: Path, output: Path, style: str, family: str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=["all", *WIDTHS], default="all")
-    parser.add_argument("--normal", choices=["Regular", "Medium"],
-                        help="Build only families with this source weight as their regular style")
+    parser.add_argument("--variant", choices=["all", *VARIANTS], default="all")
     parser.add_argument("--source-dir", type=Path, default=ROOT / "source/upstream")
-    parser.add_argument("--regular", type=Path, help="Source upright TTF for the output Regular face")
+    parser.add_argument("--regular", type=Path)
     parser.add_argument("--bold", type=Path)
     parser.add_argument("--out-dir", type=Path, default=ROOT / "fonts")
     parser.add_argument("--family")
@@ -204,12 +192,9 @@ def main() -> None:
     args = parser.parse_args()
     custom = any([args.regular, args.bold, args.family, args.family_ja, args.ps_prefix])
     require(not custom or args.variant != "all", "Custom paths/names require a single --variant.")
-    widths = WIDTHS if args.variant == "all" else [args.variant]
-    # Old single-family invocations select the Medium-derived design by default.
-    normals = [args.normal] if args.normal else (["Medium"] if custom else ["Regular", "Medium"])
-    chosen = [(width, family_config(width, normal)) for width in widths for normal in normals]
+    chosen = VARIANTS if args.variant == "all" else {args.variant: VARIANTS[args.variant]}
     plans = []
-    for key, config in chosen:
+    for key, config in chosen.items():
         family = args.family or config["family"]
         family_ja = args.family_ja or config["family_ja"]
         ps_prefix = args.ps_prefix or config["ps_prefix"]
@@ -220,7 +205,7 @@ def main() -> None:
                     "Family names must have 1-31 UTF-16 code units for Windows.")
             require(not any(x in name.lower() for x in ["source", "gen shin", "源真"]),
                     "Use an independent derivative name, without Source/Gen Shin/源真.")
-        sources = [args.regular or args.source_dir / f"{config['source_prefix']}-{config['normal']}.ttf",
+        sources = [args.regular or args.source_dir / f"{config['source_prefix']}-Regular.ttf",
                    args.bold or args.source_dir / f"{config['source_prefix']}-Bold.ttf"]
         outputs = [args.out_dir / f"{ps_prefix}-{s}.ttf" for s in ("Regular", "Bold")]
         plans.append((key, config, family, family_ja, ps_prefix, sources, outputs))
@@ -229,14 +214,15 @@ def main() -> None:
     require(not all_sources.intersection(all_outputs), "Never overwrite source fonts.")
     require(len(set(all_outputs)) == len(all_outputs), "Output filenames must be unique.")
     for _, config, _, _, _, sources, _ in plans:
-        for source, style in zip(sources, (config["normal"], "Bold")):
+        for source, style in zip(sources, ("Regular", "Bold")):
             with TTFont(source, lazy=True) as font:
                 validate_source(font, style, config["source_prefix"])
     reports, families = [], []
     for key, config, family, family_ja, ps_prefix, sources, outputs in plans:
-        families.append({"variant": key, "normal": config["normal"], "family": family, "family_ja": family_ja})
+        families.append({"variant": key, "family": family, "family_ja": family_ja})
         for source, output, style in zip(sources, outputs, ("Regular", "Bold")):
-            item = build_one(source, output, style, family, family_ja, ps_prefix)
+            item = build_one(source, output, style, family, family_ja, ps_prefix,
+                             config["source_prefix"])
             item.update(variant=key, family=family, family_ja=family_ja)
             reports.append(item)
     report = {"version": VERSION, "status": "PASS", "families": families, "fonts": reports}

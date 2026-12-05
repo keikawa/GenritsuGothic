@@ -6,17 +6,21 @@
 標準・P・等幅は独立したファミリー名とPostScript名を持ち、互いに共存できます。
 元の源真ゴシックとも共存できます。
 
-英語のファミリー名は Genritsu Gothic、Genritsu Gothic P、Genritsu Gothic Mono の末尾に (Regular) または (Medium) が付きます。たとえば Genritsu Gothic P (Medium) は、GenritsuGothicPMedium-Regular.ttf と GenritsuGothicPMedium-Bold.ttf の組です。
+| 種類 | 英語名 | TTFの接頭辞 |
+| --- | --- | --- |
+| 標準 | Genritsu Gothic | GenritsuGothic- |
+| P | Genritsu Gothic P | GenritsuGothicP- |
+| 等幅 | Genritsu Gothic Monospace | GenritsuGothicMono- |
 
-付属スクリプトは全6ファミリー・12ファイルを現在のユーザーにインストールします。v1.400のファミリー名には末尾のウェイト名がありません。旧版をインストールしたまま併用でき、既存の資料は引き続き旧名を参照します。
+付属スクリプトは全3種類・6ファイルを現在のユーザーにインストールします。v1.300・v1.400からの上書き更新には -Upgrade を付けてください。v1.500の括弧付きファミリーを使用した資料では、フォントを対応する標準・P・等幅の新しいファミリー名に変更してください。
 
-~~~powershell
+```powershell
 .\font-family\install_fonts.ps1
-~~~
+```
 
 ## 実装
 
-源真ゴシック1.002.20150607の標準・P・Monospaceから、Regular・Medium・Boldを使用します。各ファミリーの通常体はRegularスタイルとして登録し、同じ文字幅の2ファミリーには同じ元のBoldから太字を生成します。
+源真ゴシック1.002.20150607の標準・P・Monospaceから、それぞれRegularとBoldを使用します。
 name ID 1/16を各種類の共通ファミリー名、2/17をRegular/Boldに揃えています。
 3/4/6も新しい識別子・フルネーム・PostScript名に変更します。
 OS/2.usWeightClassは400/700、OS/2.fsSelectionとhead.macStyleは通常体/太字に対応させます。
@@ -31,10 +35,10 @@ P版はかな・一部記号が可変幅、漢字は全角幅です。OpenType�
 
 ## 再生成と検証
 
-既定では全6ファミリーを生成します。P版のRegular由来のファミリーだけを生成する例です。
+既定では全3種類を生成します。一種類だけなら次のように指定できます。
 
 ```powershell
-python font-family/build_fonts.py --variant proportional --normal Regular
+python font-family/build_fonts.py --variant proportional
 ```
 
 `--variant` は `all` / `standard` / `proportional` / `monospace` から選びます。

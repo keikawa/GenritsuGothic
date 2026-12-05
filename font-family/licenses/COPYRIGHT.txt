@@ -7,7 +7,7 @@ Copyright(c) 2015 M+ FONTS PROJECT
 Gen Shin Gothic by MM / Jikasei Font Studio
 http://jikasei.me/font/genshin/
 
-Genritsu Gothic 1.500 is a metadata-only modified version.
+Genritsu Gothic 1.600 is a metadata-only modified version.
 Font outlines and layout metrics are unchanged.
 The font software and included build/verification scripts are licensed under
 the SIL Open Font License 1.1. See SIL_Open_Font_License_1.1.txt.
